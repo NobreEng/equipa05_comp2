@@ -1,7 +1,9 @@
-package portaleventos;
+package model;
 
 import jakarta.persistence.*;
 
+import model.Avaliacao;
+import portaleventos.Person;
 import Enum.Departamento;
 import Enum.Estado;
 import Enum.TipoEvento;

@@ -1,9 +1,11 @@
-package portaleventos;
+package model;
 
 import jakarta.persistence.*;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
+@Setter
 @Entity
 @Table(name = "avaliacao")
 public class Avaliacao {
