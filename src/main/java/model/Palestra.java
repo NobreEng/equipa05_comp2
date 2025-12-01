@@ -1,7 +1,8 @@
-/*package portaleventos;
+package model;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-
+import java.time.LocalTime;
+import Enum.TipoEvento;
+import Enum.Departamento;
 import jakarta.persistence.*;
 
 @Entity
@@ -21,14 +22,17 @@ public class Palestra extends Evento {
     @Column(name="link",nullable = false, length = 200)
     private String link;
 
-    public Palestra(String tituloEvento, String descricao, LocalDateTime dataHoraInicio,
-            LocalDateTime dataHoraFim, String local, int capacidade,
-            float precoEntrada, String nomeCompletoOrganizador,
-            String emailOrganizador, int contatoOrganizador,
-            String patrocinadores, String link, String oradores, String idioma) {
+    public Palestra() {
+    }
 
-    	/*super(tituloEvento,descricao, data, horaInicio, horaFim, tipoEvento , departamento,
-                orcamento, local, capacidade, precoEntrada, nomePromotores, nomeCompletoOrganizador,
+    public Palestra(String tituloEvento, String descricao, LocalDate data, LocalTime horarioInicio,
+                    LocalTime horarioFim, TipoEvento tipoEvento, Departamento departamento, float orcamento, String local, int capacidade,
+                    float precoEntrada, String nomeCompletoOrganizador,
+                    String emailOrganizador, int contactoOrganizador,
+                    String patrocinadores, String link, String oradores, String idioma) {
+
+    	super(tituloEvento,descricao, data, horarioInicio, horarioFim, tipoEvento , departamento,
+                orcamento, local, capacidade, precoEntrada, nomeCompletoOrganizador,
                 emailOrganizador, contactoOrganizador);
 
 
@@ -61,6 +65,4 @@ public class Palestra extends Evento {
     public void setIdioma(String idioma) {
         this.idioma = idioma;
     }
-
 }
-*/
