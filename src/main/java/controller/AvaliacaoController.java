@@ -1,7 +1,11 @@
 package controller;
 
 
+import DTO.AvaliacaoDTO;
+import Mapper.AvaliacaoMapper;
+import Mapper.PedidoMapper;
 import model.Avaliacao;
+import model.Pedido;
 import org.springframework.web.bind.annotation.*;
 import service.AvaliacaoService;
 
@@ -20,20 +24,25 @@ public class AvaliacaoController
 
     // GET http://localhost:8080/avaliacao
     @GetMapping
-    public List<Avaliacao> getAll() {
-        return avaliacaoService.getAllAvaliacao();
+    public List<AvaliacaoDTO> getAll() {
+        return avaliacaoService.getAllAvaliacao()
+                .stream()
+                .map(AvaliacaoMapper::toDTO)
+                .toList();
     }
 
     // GET http://localhost:8080/avaliacao/1
     @GetMapping("/{id}")
-    public Avaliacao getById(@PathVariable Long id) {
-        return avaliacaoService.getAvaliacao(id);
+    public AvaliacaoDTO getById(@PathVariable Long id) {
+        return AvaliacaoMapper.toDTO(avaliacaoService.getAvaliacao(id));
     }
 
     // POST http://localhost:8080/avaliacao
     @PostMapping
-    public Avaliacao create(@RequestBody Avaliacao a) {
-        return avaliacaoService.createAvaliacao(a);
+    public AvaliacaoDTO create(@RequestBody AvaliacaoDTO dto) {
+        Avaliacao avaliacao = AvaliacaoMapper.toEntity(dto);
+        Avaliacao saved = avaliacaoService.createAvaliacao(avaliacao);
+        return AvaliacaoMapper.toDTO(saved);
     }
 
     // DELETE http://localhost:8080/avaliacao/1

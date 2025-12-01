@@ -1,11 +1,12 @@
 package service;
 
-
+import Enum.Estado;
 import model.Pedido;
 import org.springframework.stereotype.Service;
 import repository.AvaliacaoRepository;
 import repository.PedidoRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -22,6 +23,46 @@ public class PedidoService
     public List<Pedido> getAllPedido()
     {
         return pedidoRepository.findAll();
+    }
+
+    public List<Pedido> getAllPedidosDePromotor(long id) {
+
+
+        List<Pedido> pedidos = pedidoRepository.findAll();
+
+        List<Pedido> pedidosDoPromotor = new ArrayList<>();
+
+
+        for (Pedido p : pedidos) {
+            if (p.getPromotor().getId() == id) {
+                pedidosDoPromotor.add(p);
+            }
+        }
+
+        //RETORNA NULL SE NÃO HOUVER PEDIDOS
+        if (pedidosDoPromotor == null) {
+            return null;
+        }
+
+        return pedidosDoPromotor;
+    }
+
+    public List<Pedido> getAllPedidosAutorizadosDoPromotor(long id) {
+
+        List<Pedido> pedidosDoPromotor = getAllPedidosDePromotor(id);
+        List<Pedido> pedidosAutorizadosDoPromotor = new ArrayList<>();
+        for (Pedido p : pedidosDoPromotor) {
+            if (p.getEstado().equals(Estado.AUTORIZADO)) {
+                pedidosAutorizadosDoPromotor.add(p);
+            }
+        }
+         //RETORNA NULL SE NÃO HOUVER PEDIDOS
+        if (pedidosAutorizadosDoPromotor == null)
+        {
+            return null;
+        }
+
+        return pedidosAutorizadosDoPromotor;
     }
 
     public Pedido getPedido(Long id)

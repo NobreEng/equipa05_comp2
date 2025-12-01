@@ -1,5 +1,7 @@
 package controller;
 
+import DTO.PedidoDTO;
+import Mapper.PedidoMapper;
 import model.Pedido;
 import org.springframework.web.bind.annotation.*;
 import service.PedidoService;
@@ -16,23 +18,51 @@ public class PedidoController {
     }
 
     @GetMapping
-    public List<Pedido> getAll() {
-        return pedidoService.getAllPedido();
+    public List<PedidoDTO> getAll() {
+        return pedidoService.getAllPedido()
+                .stream()
+                .map(PedidoMapper::toDTO)
+                .toList();
     }
 
     @GetMapping("/{id}")
-    public Pedido getById(@PathVariable Long id) {
-        return pedidoService.getPedido(id);
+    public List<PedidoDTO> getAllPedidosAutorizadosDoPromotor(@PathVariable Long id) {
+        return pedidoService.getAllPedidosAutorizadosDoPromotor(id)
+                .stream()
+                .map(PedidoMapper::toDTO)
+                .toList();
+    }
+
+    @GetMapping("/{id}")
+    public List<PedidoDTO> getAll(@PathVariable Long id) {
+        return pedidoService.getAllPedidosDePromotor(id)
+                .stream()
+                .map(PedidoMapper::toDTO)
+                .toList();
+    }
+
+    @GetMapping("/{id}")
+    public PedidoDTO getById(@PathVariable Long id) {
+        return PedidoMapper.toDTO(pedidoService.getPedido(id));
     }
 
     @PostMapping
-    public Pedido create(@RequestBody Pedido p) {
-        return pedidoService.createPedido(p);
+    public PedidoDTO create(@RequestBody PedidoDTO dto) {
+        // Converte o DTO que vem do JSON para Entidade
+        Pedido pedido = PedidoMapper.toEntity(dto);
+        // Grava no serviço
+        Pedido saved = pedidoService.createPedido(pedido);
+        // Converte de volta para DTO para responder
+        return PedidoMapper.toDTO(saved);
     }
 
     @PutMapping("/{id}")
-    public Pedido update(@PathVariable Long id, @RequestBody Pedido p) {
-        return pedidoService.updatePedido(id, p);
+    public PedidoDTO update(@PathVariable Long id, @RequestBody PedidoDTO dto) {
+        Pedido pedido = PedidoMapper.toEntity(dto);
+        // Grava no serviço
+        Pedido saved = pedidoService.updatePedido(id, pedido);
+        // Converte de volta para DTO para responder
+        return PedidoMapper.toDTO(saved);
     }
 
     @DeleteMapping("/{id}")
