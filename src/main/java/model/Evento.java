@@ -10,11 +10,19 @@ import java.util.List;
 import jakarta.persistence.*;
 import Enum.Departamento;
 import Enum.TipoEvento;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 /**
  * Esta classe representa um evento e é a superclasse da hierarquia
  */
 
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
 @Entity
 @Table(name = "eventos") // a single table for all the hierarchy
 @Inheritance (strategy = InheritanceType.SINGLE_TABLE)
@@ -27,12 +35,20 @@ public class Evento {
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	@Column(name="evento_id")
 	private long id;
-	
+
+	@Column(nullable = false)
 	private String tituloEvento;
+
+	@Column(nullable = false)
 	private String descricao;
-	
+
+	@Column(nullable = false)
 	private LocalDate data;
+
+	@Column(nullable = false)
 	private LocalTime horarioInicio;
+
+	@Column(nullable = false)
 	private LocalTime horarioFim;
 	
 	@Enumerated(EnumType.STRING)
@@ -43,16 +59,27 @@ public class Evento {
 	@Column(nullable = false)
 	private Departamento departamento;
 
+	@Column(nullable = false)
 	private float orcamento;
-	
+
+	@Column(nullable = false)
 	private String local;
+
+	@Column(nullable = false)
 	private int capacidade;
+
+	@Column(nullable = false)
 	private float precoEntrada;
 
 	
 	// Dados do Organizador
+	@Column(nullable = false)
 	private String nomeCompletoOrganizador;
+
+	@Column(nullable = false)
 	private String emailOrganizador;
+
+	@Column(nullable = false)
 	private int contactoOrganizador;
 
 	@ManyToOne
@@ -66,128 +93,7 @@ public class Evento {
 	@OneToMany(mappedBy="evento", cascade = CascadeType.ALL,orphanRemoval=true)
 	private List<Inscricao> inscricoes = new ArrayList<Inscricao>();
 
-	public Evento() {}
 
-	public Evento(String tituloEvento, String descricao, LocalDate data, LocalTime horarioInicio,
-                  LocalTime horarioFim, TipoEvento tipoEvento,
-                  Departamento departamento, float orcamento, String local, int capacidade,
-                  float precoEntrada, String nomeCompletoOrganizador, String emailOrganizador,
-                  int contactoOrganizador) {
-
-		this.tituloEvento = tituloEvento;
-		this.descricao = descricao;
-		this.data = data;
-		horarioInicio = horarioInicio;
-		horarioFim = horarioFim;
-		this.tipoEvento = tipoEvento;
-		this.departamento = departamento;
-		this.orcamento = orcamento;
-		this.local = local;
-		this.capacidade = capacidade;
-		this.precoEntrada = precoEntrada;
-		this.nomeCompletoOrganizador = nomeCompletoOrganizador;
-		this.emailOrganizador = emailOrganizador;
-		this.contactoOrganizador = contactoOrganizador;
-	}
-
-
-
-	/**
-	 * @return the id
-	 */
-	public long getId() {
-		return id;
-	}
-
-	public void setId(long id) {this.id = id;}
-
-	public String getTituloEvento() {
-		return tituloEvento;
-	}
-
-	public void setTituloEvento(String tituloEvento) {
-		this.tituloEvento = tituloEvento;
-	}
-
-	public String getDescricao() {
-		return descricao;
-	}
-
-	public void setDescricao(String descricao) {
-		this.descricao = descricao;
-	}
-
-	public LocalTime getHorarioInicio() {
-		return horarioInicio;
-	}
-
-	public LocalDate getData() {return data;}
-
-	public void setHorarioInicio(LocalTime horarioInicio) {
-		this.horarioInicio = horarioInicio;
-	}
-
-	public LocalTime getHorarioFim() {
-		return horarioFim;
-	}
-
-	public void setHorarioFim(LocalTime horarioFim) {
-		this.horarioFim = horarioFim;
-	}
-
-	public String getLocal() {
-		return local;
-	}
-
-	public void setLocal(String local) {
-		this.local = local;
-	}
-
-	public int getCapacidade() {
-		return capacidade;
-	}
-
-	public void setCapacidade(int capacidade) {
-		this.capacidade = capacidade;
-	}
-
-	public float getPrecoEntrada() {
-		return precoEntrada;
-	}
-
-	public void setPrecoEntrada(float precoEntrada) {
-		this.precoEntrada = precoEntrada;
-	}
-
-	public String getNomeCompletoOrganizador() {
-		return nomeCompletoOrganizador;
-	}
-
-	public void setNomeCompletoOrganizador(String nomeCompletoOrganizador) {
-		nomeCompletoOrganizador = nomeCompletoOrganizador;
-	}
-
-	public String getEmailOrganizador() {
-		return emailOrganizador;
-	}
-
-	public void setEmailOrganizador(String emailOrganizador) {
-		emailOrganizador = emailOrganizador;
-	}
-
-	public int getContactoOrganizador() {
-		return contactoOrganizador;
-	}
-
-	public void setContactoTelefonicoOrganizador(int contactoOrganizador) {
-		contactoOrganizador = contactoOrganizador;
-	}
-
-	public Person getPromotor() {return promotor;}
-
-	public void setPromotor(Person promotor2) {
-		this.promotor = promotor2;
-	}
 	
 	public void imprimir()
 	{
@@ -201,37 +107,10 @@ public class Evento {
 		System.out.println("Local: " + local);
 	}
 
-    public void setOrcamento(float orcamento) {
-    }
 
     public <T extends Enum<T>> void setDepartamento(T t) {
     }
 
     public <T extends Enum<T>> void setTipoEvento(T t) {
-    }
-
-
-    public float getOrcamento() {
-        return orcamento;
-    }
-
-    public Person getParticipante() {
-        return participante;
-    }
-
-    public void setParticipante(Participante participante) {
-        this.participante = participante;
-    }
-
-    public void setData(LocalDate data) {
-        this.data = data;
-    }
-
-    public Object getTipoEvento() {
-        return tipoEvento;
-    }
-
-    public Object getDepartamento() {
-        return departamento;
     }
 }

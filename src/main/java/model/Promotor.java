@@ -4,9 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 
 
-@Entity
+@Getter
 @DiscriminatorValue ("Promotor")
 public class Promotor extends Person{
 
@@ -27,9 +28,6 @@ public class Promotor extends Person{
 	            }
 	        }
 	    }
-	 
-	 public List<Pedido> getPedidos() {
-		    return pedidos;
-		}
+
 	 
 }

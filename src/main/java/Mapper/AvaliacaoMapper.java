@@ -9,7 +9,6 @@ public class AvaliacaoMapper {
     public static AvaliacaoDTO toDTO(Avaliacao avaliacao) {
         return new AvaliacaoDTO(
                 avaliacao.getTituloEvento(),
-                avaliacao.getNomePromotores(),
                 avaliacao.getData(),
                 avaliacao.getDuracao(),
                 avaliacao.getLocal(),
@@ -26,7 +25,6 @@ public class AvaliacaoMapper {
     public static Avaliacao toEntity(AvaliacaoDTO avaliacao) {
         Avaliacao newAvaliacao = new Avaliacao();
         newAvaliacao.setTituloEvento(avaliacao.getTituloEvento());
-        newAvaliacao.setNomePromotores(avaliacao.getNomePromotores());
         newAvaliacao.setData(avaliacao.getData());
         newAvaliacao.setDuracao(avaliacao.getDuracao());
         newAvaliacao.setLocal(avaliacao.getLocal());

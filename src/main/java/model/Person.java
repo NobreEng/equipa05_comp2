@@ -1,10 +1,17 @@
-package portaleventos;
+package model;
 
 import Enum.Tipo;
 import jakarta.persistence.*;
 import Enum.Perfil;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
 @Entity
 @Table (name ="person")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
@@ -31,93 +38,5 @@ public class Person {
 	@Column(nullable=false)
 	private Tipo tipo;
 
-	/**
-	 * 
-	 */
-	public Person() {
-	}
-
-	/**
-	 * @param username
-	 * @param password
-	 * @param tipo
-	 */
-	public Person(String username, String password,Tipo tipo,Perfil perfil) {
-		this.username = username;
-		this.password = password;
-		this.tipo=tipo;
-		this.perfil=perfil;
-	}
-
-	/**
-	 * @return the id
-	 */
-	public long getId() {
-		return id;
-	}
-
-	/**
-	 * @param id the id to set
-	 */
-	public void setId(long id) {
-		this.id = id;
-	}
-
-	/**
-	 * @return the username
-	 */
-	public String getUsername() {
-		return username;
-	}
-
-	/**
-	 * @param username the username to set
-	 */
-	public void setUsername(String username) {
-		this.username = username;
-	}
-
-	/**
-	 * @return the password
-	 */
-	public String getPassword() {
-		return password;
-	}
-
-	/**
-	 * @param password the password to set
-	 */
-	public void setPassword(String password) {
-		this.password = password;
-	}
-
-	/**
-	 * @return the tipo
-	 */
-	public Tipo getTipo() {
-		return tipo;
-	}
-
-	/**
-	 * @param tipo the tipo to set
-	 */
-	public void setTipo(Tipo tipo) {
-		this.tipo = tipo;
-	}
-
-	/**
-	 * @return the perfil
-	 */
-	public Perfil getPerfil() {
-		return perfil;
-	}
-
-	/**
-	 * @param perfil the perfil to set
-	 */
-	public void setPerfil(Perfil perfil) {
-		this.perfil = perfil;
-	}
-	
 	
 }

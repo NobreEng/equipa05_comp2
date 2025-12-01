@@ -1,13 +1,17 @@
 package model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
 
 @Getter
 @Setter
+@AllArgsConstructor
+@NoArgsConstructor
 @Entity
 @Table(name = "avaliacao")
 public class Avaliacao {
@@ -17,9 +21,6 @@ public class Avaliacao {
 
     @Column(nullable = false)
     private Boolean tituloEvento;
-
-    @Column(nullable = false)
-    private Boolean nomePromotores;
 
     @Column(nullable = false)
     private Boolean data;
@@ -48,30 +49,14 @@ public class Avaliacao {
     @Column(nullable = false)
     private Boolean capacidade;
 
+    @Column(nullable = false)
     private Boolean promotor;
 
     @OneToOne
     private Pedido pedido;
 
+    @Column(nullable = false)
     public String justificacao;
-
-    public Avaliacao() {
-    }
-
-    public Avaliacao(Boolean tituloEvento, Boolean nomePromotores, Boolean data, Boolean duracao, Boolean local, Boolean descricao, Boolean tipoEvento, Boolean departamento, Boolean orcamento, Boolean capacidade, Pedido pedido, String justificacao) {
-        this.tituloEvento = tituloEvento;
-        this.nomePromotores = nomePromotores;
-        this.data = data;
-        this.duracao = duracao;
-        this.local = local;
-        this.descricao = descricao;
-        this.tipoEvento = tipoEvento;
-        this.departamento = departamento;
-        this.orcamento = orcamento;
-        this.capacidade = capacidade;
-        this.pedido = pedido;
-        this.justificacao = justificacao;
-    }
 
 
 }
